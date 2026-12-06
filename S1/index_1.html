@@ -4,14 +4,37 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>مادة تقنية رقمية 1 - المعلم راشد العتيبي</title>
-  
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
   <!-- مكتبة الحركات AOS -->
   <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
 
   <style>
     /* ================= الألوان والخطوط الأساسية ================= */
+    :root {
+      --primary: #38bdf8;
+      --primary-dark: #0ea5e9;
+      --secondary: #818cf8;
+      --accent: #facc15;
+      --danger: #f43f5e;
+      --success: #4ade80;
+      --bg-dark: #020617;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --radius-md: 18px;
+      --radius-xl: 32px;
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
     body {
-      font-family: "Segoe UI", Tahoma, sans-serif;
+      font-family: "Tajawal", "Segoe UI", Tahoma, sans-serif;
       background-color: #121a2d;
       margin: 0;
       padding: 50px 0 0 0; /* مساحة للبنر العلوي */
@@ -33,7 +56,7 @@
       z-index: 999999;
       transition: opacity 0.8s ease;
     }
-    
+
     .modern-loader {
       width: 70px;
       height: 70px;
@@ -108,44 +131,148 @@
       position: relative;
     }
 
-    /* ================= الإعلان الهام (منصة مدرستي) ================= */
-    .important-announcement {
-      background: linear-gradient(135deg, #f59e0b, #fbbf24);
-      color: #1e293b;
-      padding: 25px 20px;
-      border-radius: 15px;
-      text-align: center;
-      margin: 30px auto;
+    /* ================= بنر إعلان الاختبار والعداد التنازلي ================= */
+    .exam-banner {
+      position: relative;
+      width: 100%;
       max-width: 850px;
-      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.3);
+      margin: 28px auto;
+      padding: 24px 20px;
+      box-sizing: border-box;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.16) 0%, rgba(56, 189, 248, 0.16) 50%, rgba(129, 140, 248, 0.16) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      text-align: center;
+      overflow: hidden;
     }
-    .important-announcement h3 {
-      margin: 0 0 10px 0;
-      font-size: 1.6rem;
-      color: #78350f;
+
+    .exam-banner::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(244, 63, 94, 0.22) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .exam-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 14px;
+      margin-bottom: 10px;
+      background: rgba(244, 63, 94, 0.18);
+      border: 1px solid rgba(244, 63, 94, 0.4);
+      border-radius: 50px;
+      color: #fda4af;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .exam-title {
+      font-size: 1.45rem;
       font-weight: 900;
+      color: #ffffff;
+      margin: 0 0 10px 0;
+      letter-spacing: -0.2px;
     }
-    .important-announcement p {
-      font-size: 1.15rem;
-      font-weight: bold;
-      margin-bottom: 20px;
+
+    .exam-dates {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      font-size: 0.88rem;
     }
-    .madrasati-btn {
-      display: inline-block;
-      background: #1e293b;
-      color: #38bdf8;
-      padding: 12px 30px;
-      border-radius: 12px;
+
+    .date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      background: rgba(2, 6, 23, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 50px;
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .date-pill i {
+      color: var(--primary);
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      direction: ltr;
+      max-width: 520px;
+      margin: 0 auto 18px auto;
+    }
+
+    .countdown-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 8px;
+      background: rgba(2, 6, 23, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-md);
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .countdown-num {
+      font-size: 1.45rem;
+      font-weight: 900;
+      line-height: 1.1;
+      background: linear-gradient(180deg, #ffffff 20%, var(--primary) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .countdown-label {
+      margin-top: 4px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .summary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 360px;
+      min-height: 48px;
+      padding: 12px 20px;
+      box-sizing: border-box;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: var(--bg-dark);
+      border-radius: var(--radius-md);
+      font-size: 1rem;
+      font-weight: 800;
       text-decoration: none;
-      font-weight: bold;
-      font-size: 1.1rem;
-      transition: all 0.3s ease;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      box-shadow: 0 8px 22px rgba(56, 189, 248, 0.28);
+      transition: transform var(--transition), box-shadow var(--transition);
     }
-    .madrasati-btn:hover {
-      background: #0f172a;
-      color: #fff;
-      transform: translateY(-3px);
+
+    .summary-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .summary-btn:active {
+      transform: scale(0.98);
     }
 
     /* ================= المحتوى الأساسي والأزرار ================= */
@@ -314,7 +441,7 @@
       margin-right: 10px;
       display: inline-block;
     }
-    
+
     /* ================= الفوتر وزر الصعود ================= */
     footer {
       text-align: center;
@@ -369,9 +496,9 @@
     @media (max-width: 768px) {
       .exam-upload-banner { flex-direction: column; text-align: center; font-size: 0.9rem; padding: 15px; }
       body { padding-top: 90px; }
-      .important-announcement { width: 90%; padding: 20px 15px; }
-      .important-announcement h3 { font-size: 1.3rem; }
-      .important-announcement p { font-size: 1rem; }
+      .exam-banner { width: 92%; padding: 20px 14px; }
+      .exam-title { font-size: 1.2rem; }
+      .countdown-num { font-size: 1.2rem; }
       ul li { flex-direction: column; align-items: stretch; text-align: center; }
       ul li > a:first-child { margin-left: 0; margin-bottom: 10px; }
       .btn { text-align: center; }
@@ -404,12 +531,50 @@
   </header>
 
   <div class="container">
-    
-    <!-- الإعلان الهام (منصة مدرستي) -->
-    <div class="important-announcement" data-aos="zoom-in">
-      <h3>⚠️ تنبيــــه هـــــام</h3>
-      <p>يجب على جميع الطلاب حل الواجبات الأسبوعية في منصة مدرستي أولاً بأول وذلك لأحتساب درجات الواجبات في أعمال الفترة الأولى.</p>
-      <a href="https://schools.madrasati.sa/" target="_blank" class="madrasati-btn" rel="noopener noreferrer">🚀 الانتقال لمنصة مدرستي</a>
+
+    <!-- بنر إعلان الاختبار والعداد التنازلي -->
+    <div class="exam-banner" data-aos="zoom-in" aria-label="إعلان اختبار الفترة الثانية والعداد التنازلي">
+      <div class="exam-badge">
+        <i class="fas fa-bell" aria-hidden="true"></i>
+        <span>تنبيه اختبار هام</span>
+      </div>
+      <h3 class="exam-title">اختبار الفترة الثانية (الورقي) 📝</h3>
+
+      <div class="exam-dates">
+        <span class="date-pill">
+          <i class="fas fa-calendar-alt" aria-hidden="true"></i>
+          <span>الأحد 23 جمادى الآخرة 1448 هـ</span>
+        </span>
+        <span class="date-pill">
+          <i class="fas fa-clock" aria-hidden="true"></i>
+          <span>13 ديسمبر 2026 م</span>
+        </span>
+      </div>
+
+      <div class="countdown-grid" id="countdownGrid">
+        <div class="countdown-box">
+          <span class="countdown-num" id="cd-seconds">00</span>
+          <span class="countdown-label">ثانية</span>
+        </div>
+        <div class="countdown-box">
+          <span class="countdown-num" id="cd-minutes">00</span>
+          <span class="countdown-label">دقيقة</span>
+        </div>
+        <div class="countdown-box">
+          <span class="countdown-num" id="cd-hours">00</span>
+          <span class="countdown-label">ساعة</span>
+        </div>
+        <div class="countdown-box">
+          <span class="countdown-num" id="cd-days">00</span>
+          <span class="countdown-label">يوم</span>
+        </div>
+      </div>
+
+      <!-- زر الملخص (عدّل الرابط href حسب مسار ملف الملخص لديك) -->
+      <a href="exam-topics.pdf" target="_blank" rel="noopener noreferrer" class="summary-btn" aria-label="تحميل أو عرض ملخص الاختبار">
+        <i class="fas fa-file-alt" aria-hidden="true"></i>
+        <span>ملخص اختبار الفترة الثانية</span>
+      </a>
     </div>
 
     <!-- الأزرار الرئيسية -->
@@ -418,7 +583,7 @@
       <a href="exam-topics.pdf" class="main-btn">🎯 الملخص</a>
       <a href="bank_q.pdf" class="main-btn">❓ بنك الأسئلة</a>
       <a href="bank_q_s.pdf" class="main-btn">❓ بنك الأسئلة - محلول</a>
-       
+
       <a href="exam.html" class="main-btn special-exam-btn">
         <span class="badge-new">جديد 🔥</span>
         🧪 الاختبار العملي
@@ -560,7 +725,7 @@
         </li>
       </ul>
     </section>
-     
+
     <section id="unit4" data-aos="fade-up">
       <h2>
         💻 الوحدة الرابعة: البرمجة HTML
@@ -611,8 +776,44 @@
         setTimeout(() => splash.remove(), 800);
       }, 1500);
     });
-     
-    // 2. زر الصعود للأعلى
+
+    // 2. العداد التنازلي لاختبار الفترة الثانية: الأحد 13 ديسمبر 2026 (الساعة 7:00 صباحاً بتوقيت السعودية)
+    const targetDate = new Date("2026-12-13T07:00:00+03:00").getTime();
+    const daysEl = document.getElementById("cd-days");
+    const hoursEl = document.getElementById("cd-hours");
+    const minutesEl = document.getElementById("cd-minutes");
+    const secondsEl = document.getElementById("cd-seconds");
+    const countdownGrid = document.getElementById("countdownGrid");
+
+    function updateCountdown() {
+      const now = Date.now();
+      const distance = targetDate - now;
+
+      if (distance <= 0) {
+        countdownGrid.innerHTML = `
+          <div style="grid-column: 1 / -1; padding: 12px; background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 14px; color: #38bdf8; font-weight: 800; direction: rtl;">
+            ✍️ بدأ موعد الاختبار — دعواتنا لكم بالتوفيق والنجاح!
+          </div>
+        `;
+        clearInterval(timerInterval);
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      daysEl.textContent = String(days).padStart(2, "0");
+      hoursEl.textContent = String(hours).padStart(2, "0");
+      minutesEl.textContent = String(minutes).padStart(2, "0");
+      secondsEl.textContent = String(seconds).padStart(2, "0");
+    }
+
+    updateCountdown();
+    const timerInterval = setInterval(updateCountdown, 1000);
+
+    // 3. زر الصعود للأعلى
     const scrollTopBtn = document.getElementById("scrollTopBtn");
     window.addEventListener("scroll", () => {
       if (document.documentElement.scrollTop > 300) {
@@ -625,10 +826,10 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
-    // 3. تفعيل حركات AOS
+    // 4. تفعيل حركات AOS
     AOS.init({ duration: 800, easing: "ease-in-out", once: true });
 
-    // 4. نظام البحث في الدروس
+    // 5. نظام البحث في الدروس
     const searchInput = document.getElementById("searchInput");
     searchInput.addEventListener("keyup", function() {
       let filter = searchInput.value.toLowerCase();
@@ -660,7 +861,7 @@
       }
     });
 
-    // 5. زر تحميل الكتاب
+    // 6. زر تحميل الكتاب
     const bookBtn = document.getElementById("bookBtn");
     bookBtn.addEventListener("click", (e) => {
       e.preventDefault();
@@ -674,7 +875,7 @@
       }, 1500);
     });
 
-    // 6. نسخ الإيميل
+    // 7. نسخ الإيميل
     function copyEmail() {
       const email = "t19839490@gmail.com";
       navigator.clipboard.writeText(email).then(() => {
