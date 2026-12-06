@@ -200,14 +200,14 @@
         }
 
         /* ==================================================
-            بنر الإجازة والعداد التنازلي
+            بنر إعلان الاختبار والعداد التنازلي
         ================================================== */
-        .holiday-banner {
+        .exam-banner {
             position: relative;
             width: 100%;
             padding: 20px 18px;
             border-radius: var(--radius-xl);
-            background: linear-gradient(135deg, rgba(16, 185, 129, 0.14) 0%, rgba(56, 189, 248, 0.14) 50%, rgba(250, 204, 21, 0.12) 100%);
+            background: linear-gradient(135deg, rgba(244, 63, 94, 0.14) 0%, rgba(56, 189, 248, 0.14) 50%, rgba(129, 140, 248, 0.14) 100%);
             border: 1px solid rgba(56, 189, 248, 0.35);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
@@ -217,55 +217,71 @@
             animation: cardAppear 0.5s ease both;
         }
 
-        .holiday-banner::before {
+        .exam-banner::before {
             content: "";
             position: absolute;
             top: -50%;
             right: -20%;
             width: 180px;
             height: 180px;
-            background: radial-gradient(circle, rgba(250, 204, 21, 0.25) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(244, 63, 94, 0.22) 0%, transparent 70%);
             pointer-events: none;
         }
 
-        .holiday-badge {
+        .exam-badge {
             display: inline-flex;
             align-items: center;
             gap: 6px;
             padding: 4px 12px;
             margin-bottom: 10px;
-            background: rgba(250, 204, 21, 0.15);
-            border: 1px solid rgba(250, 204, 21, 0.35);
+            background: rgba(244, 63, 94, 0.16);
+            border: 1px solid rgba(244, 63, 94, 0.4);
             border-radius: 50px;
-            color: var(--accent);
+            color: #fda4af;
             font-size: 0.78rem;
             font-weight: 800;
         }
 
-        .holiday-title {
-            font-size: 1.35rem;
+        .exam-title {
+            font-size: 1.32rem;
             font-weight: 900;
             color: #ffffff;
-            margin-bottom: 4px;
+            margin-bottom: 8px;
             letter-spacing: -0.2px;
         }
 
-        .holiday-subtitle {
-            font-size: 0.85rem;
-            color: var(--text-secondary);
+        .exam-dates {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
             margin-bottom: 16px;
+            font-size: 0.82rem;
         }
 
-        .holiday-subtitle strong {
-            color: var(--primary);
+        .date-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            background: rgba(2, 6, 23, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            color: var(--text-primary);
             font-weight: 700;
+        }
+
+        .date-pill i {
+            color: var(--primary);
         }
 
         .countdown-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 8px;
-            direction: ltr; /* لترتيب الأيام من اليسار لليمين أو يمكن تغييره إلى rtl حسب الرغبة */
+            direction: ltr;
+            margin-bottom: 16px;
         }
 
         .countdown-box {
@@ -296,6 +312,28 @@
             font-size: 0.72rem;
             font-weight: 700;
             color: var(--text-secondary);
+        }
+
+        .summary-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            min-height: 48px;
+            padding: 12px 18px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--bg-dark);
+            border-radius: var(--radius-md);
+            font-size: 0.95rem;
+            font-weight: 800;
+            text-decoration: none;
+            box-shadow: 0 8px 22px rgba(56, 189, 248, 0.28);
+            transition: transform var(--transition), box-shadow var(--transition);
+        }
+
+        .summary-btn:active {
+            transform: scale(0.98);
         }
 
         /* ==================================================
@@ -553,7 +591,7 @@
             .main-title {
                 font-size: 1.5rem;
             }
-            .holiday-title {
+            .exam-title {
                 font-size: 1.15rem;
             }
             .countdown-num {
@@ -601,16 +639,24 @@
     ================================================== -->
     <main class="page-wrapper">
 
-        <!-- بنر الإجازة والعداد التنازلي -->
-        <section class="holiday-banner" aria-label="إجازة سعيدة والعداد التنازلي للعودة">
-            <div class="holiday-badge">
-                <span>🌴</span>
-                <span>فترة استراحة وتجديد نشاط</span>
+        <!-- بنر إعلان الاختبار والعداد التنازلي -->
+        <section class="exam-banner" aria-label="إعلان اختبار الفترة الثانية والعداد التنازلي">
+            <div class="exam-badge">
+                <i class="fas fa-bell" aria-hidden="true"></i>
+                <span>تنبيه اختبار هام</span>
             </div>
-            <h2 class="holiday-title">إجازة سعيدة للجميع ✨</h2>
-            <p class="holiday-subtitle">
-                العد التنازلي للعودة للدراسة — <strong>الإثنين 30 نوفمبر</strong>
-            </p>
+            <h2 class="exam-title">اختبار الفترة الثانية (الورقي) 📝</h2>
+            
+            <div class="exam-dates">
+                <span class="date-pill">
+                    <i class="fas fa-calendar-alt" aria-hidden="true"></i>
+                    <span>الأحد 23 جمادى الآخرة 1448 هـ</span>
+                </span>
+                <span class="date-pill">
+                    <i class="fas fa-clock" aria-hidden="true"></i>
+                    <span>13 ديسمبر 2026 م</span>
+                </span>
+            </div>
 
             <div class="countdown-grid" id="countdownGrid">
                 <div class="countdown-box">
@@ -630,6 +676,12 @@
                     <span class="countdown-label">يوم</span>
                 </div>
             </div>
+
+            <!-- زر الملخص (يمكنك تعديل الرابط href ليشير إلى ملف PDF أو صفحة الملخص) -->
+            <a href="summary.pdf" class="summary-btn" aria-label="تحميل أو عرض ملخص الاختبار">
+                <i class="fas fa-file-alt" aria-hidden="true"></i>
+                <span>ملخص اختبار الفترة الثانية</span>
+            </a>
         </section>
 
         <!-- الكارت الرئيسي -->
@@ -700,9 +752,9 @@
         });
 
         // ==================================================
-        // العداد التنازلي للعودة يوم الإثنين 30 نوفمبر 2026 (الساعة 7:00 صباحاً بتوقيت السعودية)
+        // العداد التنازلي لاختبار الفترة الثانية: الأحد 13 ديسمبر 2026 (الساعة 7:00 صباحاً بتوقيت السعودية)
         // ==================================================
-        const targetDate = new Date("2026-11-30T07:00:00+03:00").getTime();
+        const targetDate = new Date("2026-12-13T07:00:00+03:00").getTime();
 
         const daysEl = document.getElementById("cd-days");
         const hoursEl = document.getElementById("cd-hours");
@@ -716,8 +768,8 @@
 
             if (distance <= 0) {
                 countdownGrid.innerHTML = `
-                    <div style="grid-column: 1 / -1; padding: 12px; background: rgba(74, 222, 128, 0.15); border: 1px solid rgba(74, 222, 128, 0.35); border-radius: 14px; color: #4ade80; font-weight: 800; direction: rtl;">
-                        🎓 عوداً حميداً! نتمنى لكم فصلاً دراسياً حافلاً بالنجاح
+                    <div style="grid-column: 1 / -1; padding: 12px; background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 14px; color: #38bdf8; font-weight: 800; direction: rtl;">
+                        ✍️ بدأ موعد الاختبار — دعواتنا لكم بالتوفيق والنجاح!
                     </div>
                 `;
                 clearInterval(timerInterval);
