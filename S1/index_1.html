@@ -247,31 +247,55 @@
       color: var(--text-secondary);
     }
 
-    .summary-btn {
-      display: inline-flex;
+    .banner-actions {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .summary-btn,
+    .bank-btn {
+      display: flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
       width: 100%;
-      max-width: 360px;
       min-height: 48px;
-      padding: 12px 20px;
+      padding: 12px 18px;
       box-sizing: border-box;
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
-      color: var(--bg-dark);
       border-radius: var(--radius-md);
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 800;
       text-decoration: none;
-      box-shadow: 0 8px 22px rgba(56, 189, 248, 0.28);
-      transition: transform var(--transition), box-shadow var(--transition);
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition), border-color var(--transition);
     }
 
-    .summary-btn:hover {
+    .summary-btn {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: var(--bg-dark);
+      box-shadow: 0 8px 22px rgba(56, 189, 248, 0.28);
+    }
+
+    .bank-btn {
+      background: rgba(2, 6, 23, 0.65);
+      color: var(--text-primary);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .bank-btn i {
+      color: var(--accent);
+    }
+
+    .summary-btn:hover,
+    .bank-btn:hover {
       transform: translateY(-2px);
     }
 
-    .summary-btn:active {
+    .summary-btn:active,
+    .bank-btn:active {
       transform: scale(0.98);
     }
 
@@ -499,6 +523,7 @@
       .exam-banner { width: 92%; padding: 20px 14px; }
       .exam-title { font-size: 1.2rem; }
       .countdown-num { font-size: 1.2rem; }
+      .banner-actions { grid-template-columns: 1fr; }
       ul li { flex-direction: column; align-items: stretch; text-align: center; }
       ul li > a:first-child { margin-left: 0; margin-bottom: 10px; }
       .btn { text-align: center; }
@@ -570,11 +595,16 @@
         </div>
       </div>
 
-      <!-- زر الملخص (عدّل الرابط href حسب مسار ملف الملخص لديك) -->
-      <a href="exam-topics.pdf" target="_blank" rel="noopener noreferrer" class="summary-btn" aria-label="تحميل أو عرض ملخص الاختبار">
-        <i class="fas fa-file-alt" aria-hidden="true"></i>
-        <span>ملخص اختبار الفترة الثانية</span>
-      </a>
+      <div class="banner-actions">
+        <a href="files/summary.pdf" target="_blank" rel="noopener noreferrer" class="summary-btn" aria-label="تحميل أو عرض ملخص الاختبار">
+          <i class="fas fa-file-alt" aria-hidden="true"></i>
+          <span>ملخص الاختبار</span>
+        </a>
+        <a href="files/bank1.pdf" target="_blank" rel="noopener noreferrer" class="bank-btn" aria-label="تحميل أو عرض بنك الأسئلة">
+          <i class="fas fa-layer-group" aria-hidden="true"></i>
+          <span>بنك الأسئلة</span>
+        </a>
+      </div>
     </div>
 
     <!-- الأزرار الرئيسية -->
