@@ -154,6 +154,28 @@
         }
 
         /* ==================================================
+            البنر الوطني العلوي
+        ================================================== */
+        .top-promo-banner {
+            width: 100%;
+            max-width: 480px;
+            margin-bottom: 14px;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.65);
+            background: #0d3b38;
+            animation: cardAppear 0.45s ease both;
+        }
+
+        .top-promo-banner img {
+            display: block;
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+        }
+
+        /* ==================================================
             الهيدر وزر المشاريع المميزة
         ================================================== */
         .top-header {
@@ -650,6 +672,13 @@
     <div id="splash" aria-label="جاري تحميل الموقع">
         <div class="loader"></div>
         <h2 class="splash-title">التقنية الرقمية 1</h2>
+    </div>
+
+    <!-- ==================================================
+        البنر العلوي (حملة يامال العز - وزارة التعليم)
+    ================================================== -->
+    <div class="top-promo-banner" role="banner" aria-label="يامال العز - وزارة التعليم">
+        <img src="يامال العز - شاشات_هيدر تويتر.jpg" alt="يامال العز نرددها وجنودنا تجسدها - وزارة التعليم" loading="eager">
     </div>
 
     <!-- ==================================================
